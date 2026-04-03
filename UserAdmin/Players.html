@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Boxicons CSS -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <!-- External CSS -->
+    <link rel="stylesheet" href="Main.css" />
+    <link rel="stylesheet" href="Players.css" />
+    <title>Admin Panel - Player Database</title>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="/components/logo.jpg" alt="logo" /></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Admin</span>
+                </div>
+            </div>
+            <i class="bx bx-chevron-right toggle"></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="Admin.html"><i class="bx bx-home-alt icon"></i><span class="text">Dashboard</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="EventManager.html"><i class="bx bx-calendar-event icon"></i><span class="text">Event
+                                Manager</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Reports.html"><i class="bx bxs-report icon"></i><span class="text">Reports</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coaches.html"><i class="bx bx-group icon"></i><span class="text">Coaches</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Players.html" class="active"><i class="bx bx-run icon"></i><span
+                                class="text">Players</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html"><i class="bx bx-cog icon"></i><span class="text">Settings</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li>
+                    <a href="#"><i class="bx bx-log-out icon"></i><span class="text">Logout</span></a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <section class="home">
+        <div class="text">Player Database</div>
+
+        <div class="container">
+            <div class="db-header">
+                <div class="search-box">
+                    <i class="bx bx-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search name, level, or residence..." />
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Player Name</th>
+                            <th>Age</th>
+                            <th>Sex</th>
+                            <th>Residence</th>
+                            <th>Level</th>
+                            <th>Win Rate</th>
+                            <th style="text-align: center">Account Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="playerTable"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    Showing <span id="showingStart">0</span> to
+                    <span id="showingEnd">0</span> of
+                    <span id="totalEntries">0</span> players
+                </div>
+                <div class="pagination-buttons" id="paginationWrapper"></div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            © 2026 Premiere Southpoint Badminton Court. All rights reserved.
+        </footer>
+    </section>
+
+    <!-- Modal for Warnings, Suspensions, and Bans -->
+    <div class="modal-overlay" id="actionModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Account Action</h3>
+            <p id="modalDescription">Please confirm your selection to proceed.</p>
+
+            <div id="durationWrapper" class="duration-section">
+                <label class="duration-label">Set Suspension Duration:</label>
+
+                <div class="duration-grid">
+                    <div class="duration-field">
+                        <span class="unit-text">MONTHS</span>
+                        <input type="number" id="suspendMonths" min="0" max="12" value="0"
+                            oninput="validity.valid || (value = 0)" class="time-input" />
+                    </div>
+                    <div class="duration-field">
+                        <span class="unit-text">WEEKS</span>
+
+                        <input type="number" id="suspendWeeks" min="0" max="4" value="0"
+                            oninput="validity.valid || (value = 0)" class="time-input" />
+                    </div>
+                    <div class="duration-field">
+                        <span class="unit-text">DAYS</span>
+
+                        <input type="number" id="suspendDays" min="0" max="31" value="1"
+                            oninput="validity.valid || (value = 0)" class="time-input" />
+                    </div>
+                    <div class="duration-field">
+                        <span class="unit-text">HOURS</span>
+
+                        <input type="number" id="suspendHours" min="0" max="23" value="0"
+                            oninput="validity.valid || (value = 0)" class="time-input" />
+                    </div>
+                </div>
+
+                <div class="indefinite-check-wrapper">
+                    <input type="checkbox" id="indefiniteCheck" class="custom-checkbox" />
+                    <label for="indefiniteCheck" class="checkbox-label">Set as Indefinite Suspension</label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="modal-btn btn-cancel" id="closeModal">Cancel</button>
+                <button class="modal-btn btn-confirm" id="confirmModalBtn">
+                    Confirm Action
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Main.js"></script>
+    <script src="Players.js"></script>
+</body>
+
+</html>

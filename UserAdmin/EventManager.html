@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="Main.css" />
+    <link rel="stylesheet" href="Event.css" />
+    <link rel="stylesheet" href="EventAd.css" />
+    <link rel="stylesheet" href="EventBrackets.css" />
+    <title>Tournament Manager — Southpoint Admin</title>
+</head>
+
+<body>
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="Southpoint logo" />
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Admin Panel</span>
+                </div>
+            </div>
+            <i class="bx bx-chevron-right toggle"></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="Admin.html">
+                            <i class="bx bx-grid-alt icon"></i>
+                            <span class="text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="EventManager.html" class="active">
+                            <i class="bx bx-trophy icon"></i>
+                            <span class="text">Event Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Reports.html">
+                            <i class="bx bxs-bar-chart-alt-2 icon"></i>
+                            <span class="text">Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coaches.html">
+                            <i class="bx bx-group icon"></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Players.html">
+                            <i class="bx bx-run icon"></i>
+                            <span class="text">Players</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class="bx bx-slider-alt icon"></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bottom-content">
+                <li>
+                    <a href="#">
+                        <i class="bx bx-log-out icon"></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="home">
+        <div class="event-wrapper">
+
+            <div class="event-header">
+                <div class="header-info">
+                    <h1>Tournament Event Manager</h1>
+                    <p>
+                        Generate brackets, manage deuce rules, and track winners in
+                        real-time.
+                    </p>
+                </div>
+
+                <div class="admin-actions">
+                    <button class="btn-create" onclick="openModal()">
+                        <i class="bx bx-plus-circle"></i> Generate New Bracket
+                    </button>
+                    <button id="btnFinish" class="btn-finish action-btn" onclick="openFinishConfirm()"
+                        style="display: none">
+                        <i class="bx bx-check-shield"></i> Finish & Announce Winner
+                    </button>
+                    <button id="btnRemove" class="btn-remove action-btn" onclick="openRemoveConfirm()"
+                        style="display: none">
+                        <i class="bx bx-trash-alt"></i> Remove Tournament
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-link active" onclick="openTab(event, 'BracketTab')">
+                    <i class="bx bx-sitemap"></i> Tournament Bracket
+                </button>
+                <button class="tab-link" onclick="openTab(event, 'AdTab')">
+                    <i class="bx bx-broadcast"></i> Ad & Announcement Creator
+                </button>
+            </div>
+
+            <div id="BracketTab" class="tab-content active">
+          
+                <div class="conflict-alert" id="conflictAlert" style="display: none">
+                    <div class="alert-content">
+                        <i class="bx bxs-error-circle"></i>
+                        <span id="alertMessage"><strong>DEUCE:</strong> Scores are tied. A 2-point lead is
+                            required to advance.</span>
+                    </div>
+                </div>
+
+                <div class="bracket-scroll-wrapper">
+                    <div class="bracket-container" id="bracketDisplay">
+                        <div class="empty-state">
+                            <i class="bx bx-calendar-event"></i>
+                            <p>No active tournament matches found.</p>
+                            <span>Click "Generate New Bracket" to begin seeding players.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="AdTab" class="tab-content">
+                <div class="ad-creator-card">
+                    <div class="card-header">
+                        <h3>New Player Announcement</h3>
+                        <p>
+                            This message will be broadcasted to the player-side dashboard
+                            instantly.
+                        </p>
+                    </div>
+
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="adTitle">Announcement Headline</label>
+                            <input type="text" id="adTitle" placeholder="e.g., Championship Finals Start Now" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adDesc">Message Details</label>
+                            <textarea id="adDesc" rows="4"
+                                placeholder="Enter tournament rules, times, or court assignments..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adImage">Banner Image URL (Optional)</label>
+                            <input type="url" id="adImage" placeholder="https://example.com/tournament-banner.jpg" />
+                        </div>
+
+                        <button class="btn-save">
+                            <i class="bx bx-paper-plane"></i> Publish to Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Config -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tournament Configuration</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="tournamentType">Tournament Format</label>
+                    <select id="tournamentType">
+                        <option value="single">Single Elimination</option>
+                        <option value="double">Double Elimination</option>
+                        <option value="roundrobin">Round Robin</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sortCriteria">Seeding Logic</label>
+                    <select id="sortCriteria">
+                        <option value="winrate">Sort by Win Rate (Top Seeded)</option>
+                        <option value="rank">Sort by Player Rank</option>
+                        <option value="matches">Sort by Most Experience</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerCount">Bracket Size</label>
+                    <select id="playerCount">
+                        <option value="4">4 Players (Semi-Finals Start)</option>
+                        <option value="8">8 Players (Quarter-Finals Start)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-generate" onclick="generateBracket()">
+                    <i class="bx bx-bolt-circle"></i> Create Bracket & Start
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <span class="close-modal" onclick="closeConfirm()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage" style="color: var(--text-color); font-size: 14px; line-height: 1.6"></p>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="tab-link" onclick="closeConfirm()" style="background: #eee; border-radius: 6px; padding: 10px 20px;">
+                    Cancel
+                </button>
+                <button id="confirmBtn" class="btn-finish" style="margin: 0; padding: 10px 20px;">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>
+            &copy; 2026 Premiere Southpoint Badminton Court All rights reserved.
+        </p>
+    </footer>
+    <script src="Main.js"></script>
+    <script src="EventModals.js"></script>
+    <script src="Event.js"></script>
+</body>
+
+</html>

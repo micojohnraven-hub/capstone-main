@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="coachMain.css">
+    <link rel="stylesheet" href="coachStats.css">
+    <title>Player Stats | Coach</title>
+</head>
+<body>
+    <nav class="sidebar">
+        <header>
+            <div class="image-text logo-clickable" style="cursor: pointer;">
+                <span class="image"><img src="logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Coach</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link"><a href="coachRole.html"><i class='bx bx-id-card icon'></i><span class="text">My Training</span></a></li>
+                    <li class="nav-link"><a href="coachStats.html" class="active"><i class='bx bx-run icon'></i><span class="text">Player Stats</span></a></li>
+                    <li class="nav-link"><a href="coachSchedule.html"><i class='bx bx-calendar icon'></i><span class="text">Availability</span></a></li>
+                    <li class="nav-link"><a href="coachRequests.html"><i class='bx bx-bell icon'></i><span class="text">Requests</span></a></li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li> 
+                    <a href="../Login Page/login.html">
+                    <i class='bx bx-log-out icon'></i>
+                    <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="dash-header">
+            <h1>Student Performance</h1>
+            <p>View analytics and update physical stats for each student.</p>
+        </div>
+
+        <div class="analytics-row">
+            <div class="chart-card">
+                <h3>Performance Growth (Avg)</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Attribute Distribution</h3>
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+
+        <h2 class="section-title">Player Directory</h2>
+        <div class="court-grid">
+            <div class="court-card">
+                <div class="c-body">
+                    <i class='bx bxs-user-badge' style="font-size: 50px; color: var(--primary-color);"></i>
+                    <h4>Alice Cooper</h4>
+                    <div class="stat-pills">
+                        <span class="badge-pill" id="display-stamina">Stamina: 8/10</span>
+                        <span class="badge-pill" id="display-speed">Speed: 12km/h</span>
+                    </div>
+                </div>
+                <!-- Opens the single modal below -->
+                <button class="btn btn-primary" onclick="document.getElementById('statModal').style.display='flex'">Update Physical Stats</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- THE ONLY MODAL (Merged for Logic and Design) -->
+    <div id="statModal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="header-text">
+                    <h3>Update Physical Stats</h3>
+                    <p>Adjusting metrics for <strong>Alice Cooper</strong></p>
+                </div>
+                <button class="close-modal" onclick="document.getElementById('statModal').style.display='none'">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="input-box">
+                        <label><i class='bx bx-vertical-center'></i> Height (cm)</label>
+                        <input type="number" id="input-height" placeholder="170">
+                    </div>
+                    <div class="input-box">
+                        <label><i class='bx bx-dumbbell'></i> Weight (kg)</label>
+                        <input type="number" id="input-weight" placeholder="65">
+                    </div>
+                    <div class="input-box">
+                        <label><i class='bx bx-bolt-circle'></i> Stamina (1-10)</label>
+                        <input type="number" id="input-stamina" placeholder="8">
+                    </div>
+                    <div class="input-box">
+                        <label><i class='bx bx-run'></i> Top Speed (km/h)</label>
+                        <input type="number" id="input-speed" placeholder="12">
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="document.getElementById('statModal').style.display='none'">Cancel</button>
+                <!-- This button is specifically targeted by coachStats.js -->
+                <button class="btn btn-primary" id="saveStatsBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="coachSidebar.js"></script>
+    <script src="coachStats.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="coachMain.css">
+    <link rel="stylesheet" href="coachSchedule.css">
+    <title>My Availability | Coach</title>
+</head>
+<body>
+    <nav class="sidebar">
+        <header>
+            <div class="image-text logo-clickable" style="cursor: pointer;">
+                <span class="image"><img src="logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Coach</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link"><a href="coachRole.html"><i class='bx bx-id-card icon'></i><span class="text">My Training</span></a></li>
+                    <li class="nav-link"><a href="coachStats.html"><i class='bx bx-run icon'></i><span class="text">Player Stats</span></a></li>
+                    <li class="nav-link"><a href="coachSchedule.html" class="active"><i class='bx bx-calendar icon'></i><span class="text">Availability</span></a></li>
+                    <li class="nav-link"><a href="coachRequests.html"><i class='bx bx-bell icon'></i><span class="text">Requests</span></a></li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li> 
+                    <a href="../Login Page/login.html">
+                    <i class='bx bx-log-out icon'></i>
+                    <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="dash-header">
+            <h1>Manage Schedule</h1>
+            <button class="btn btn-primary btn-auto" onclick="document.getElementById('schedModal').style.display='flex'">+ Create Slot</button>
+        </div>
+
+        <div class="schedule-container">
+            <div class="schedule-list">
+                <div class="court-grid" id="courtGrid">
+                    <!-- Cards will be added here -->
+                    <div class="court-card" data-date="2026-03-28">
+                        <div class="c-header">
+                            <strong>Saturday, Mar 28</strong>
+                            <span class="badge badge-vacant">Available</span>
+                        </div>
+                        <div class="c-body">
+                            <i class='bx bx-calendar-check' style="font-size: 50px; color: var(--primary-color);"></i>
+                            <p>Morning Session</p>
+                            <h4>09:00 AM - 11:00 AM</h4>
+                        </div>
+                        <button class="btn btn-danger" onclick="removeSlot(this)">Remove Slot</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-sidebar">
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <button id="prevMonth"><i class='bx bx-chevron-left'></i></button>
+                        <h3 id="monthDisplay">March 2024</h3>
+                        <button id="nextMonth"><i class='bx bx-chevron-right'></i></button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div class="calendar-days" id="calendarDays"></div>
+                    <div class="calendar-legend">
+                        <span class="dot occupied"></span> Occupied
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="schedModal" class="modal-overlay" style="display: none;">
+    <div class="modal-card">
+        <h3>Create Training Slot</h3>
+        <label>Date</label>
+        <input type="date" id="slotDate"> 
+        
+        <<label>Start Time</label>
+        <input type="time" id="slotTime">
+        <label>Finish Time</label>
+        <input type="time" id="slotEndTime">
+
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="saveSlotBtn">Post Slot</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('schedModal').style.display='none'">Cancel</button>
+        </div>
+    </div>
+</div>
+    
+    <script src="coachSidebar.js"></script>
+    <script src="calendar.js"></script>
+</body>
+</html>

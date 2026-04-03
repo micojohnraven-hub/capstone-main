@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Management | Southpoint Badminton</title>
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="Main2.css">
+    <link rel="stylesheet" href="Queue.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="Southpoint Logo">
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Player</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="player.html">
+                            <i class='bx bx-user icon'></i>
+                            <span class="text">Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="CourtList.html">
+                            <i class='bx bx-detail icon'></i>
+                            <span class="text">Court list</span>
+                        </a>
+                    </li>
+                    <li class="nav-link active">
+                        <a href="Queue.html">
+                            <i class='bx bxs-group icon'></i>
+                            <span class="text">Queue Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Tournament.html">
+                            <i class='bx bx-trophy icon'></i>
+                            <span class="text">Tournaments</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coach.html">
+                            <i class='bx bx-user-voice icon'></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class='bx bx-cog icon'></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bottom-content">
+                <li>
+                    <a href="#">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT SECTION -->
+    <main class="home-section">
+        <div class="content-wrapper">
+
+            <header class="page-header">
+                <div class="text">Queue Dashboard</div>
+            </header>
+
+            <!-- 1. STATS GRID -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stats-icon icon-total">
+                        <i class='bx bx-list-check'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Queues</span>
+                        <h2 id="total-active-queues">24</h2>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stats-icon icon-wait">
+                        <i class='bx bx-timer'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg. Wait Time</span>
+                        <h2 id="average-wait-time">30 mins</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stats-icon icon-status">
+                        <i class='bx bx-user-pin'></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Your Queues</span>
+                        <h2 id="stat-user-queues">2</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. MY ACTIVE QUEUE CARDS -->
+            <section class="queue-section">
+                <h3 class="section-title">My Current Positions</h3>
+                <div class="user-queue-grid" id="user-queue-container">
+
+                    <!-- EXAMPLE: Cash - Half Paid -->
+                    <div class="user-queue-card">
+                        <div class="card-top">
+                            <span class="court-name">Court 01</span>
+                            <span class="position-badge">#3 in Queue</span>
+                        </div>
+                        <div class="card-mid">
+                            <div class="info-row">
+                                <i class='bx bx-hourglass'></i>
+                                <span>Est. Wait: <strong class="timer-text">00:15:00</strong></span>
+                            </div>
+                            <div class="info-row">
+                                <i class='bx bx-log-in-circle'></i>
+                                <span>Joined: 09:15 AM</span>
+                            </div>
+                        </div>
+                        <div class="card-btns">
+                            <!-- Parameters: Court, User, Hours, Date, Time, Staff, Method, Status -->
+                            <button class="btn-details"
+                                onclick="openModal('Court 01', 'John Doe', 2, '2023-10-25', '09:15 AM', 'Staff Doe John', 'cash', 'half')">View
+                                Details</button>
+                            <button class="btn-leave">Leave Queue</button>
+                        </div>
+                    </div>
+
+                    <!-- EXAMPLE: E-Wallet - Paid -->
+                    <div class="user-queue-card">
+                        <div class="card-top">
+                            <span class="court-name">Court 02</span>
+                            <span class="position-badge">#1 in Queue</span>
+                        </div>
+                        <div class="card-mid">
+                            <div class="info-row">
+                                <i class='bx bx-hourglass'></i>
+                                <span>Est. Wait: <strong class="timer-text">00:45:00</strong></span>
+                            </div>
+                            <div class="info-row">
+                                <i class='bx bx-log-in-circle'></i>
+                                <span>Joined: 10:00 AM</span>
+                            </div>
+                        </div>
+                        <div class="card-btns">
+                            <button class="btn-details"
+                                onclick="openModal('Court 02', 'Jane Doe', 1, '2023-10-25', '10:00 AM', 'Staff Ricardo', 'e-wallet', 'paid')">View
+                                Details</button>
+                            <button class="btn-leave">Leave Queue</button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 3. LIVE COURT OVERVIEW -->
+            <section class="queue-section">
+                <div class="section-header">
+                    <h3 class="section-title">Live Court Overview</h3>
+                    <div class="sort-controls">
+                        <button class="sort-btn" onclick="sortQueueTable('name')">
+                            Sort by Name <i class='bx bx-sort-z-a'></i>
+                        </button>
+                        <button class="sort-btn" onclick="sortQueueTable('time')">
+                            Sort by Time <i class='bx bx-time-five'></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="overview-table" id="court-overview-table">
+                        <thead>
+                            <tr>
+                                <th>Court</th>
+                                <th>Current Player / Team</th>
+                                <th>Est. Wait Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="court-table-body">
+                            <tr>
+                                <td class="player-name">Court 1</td>
+                                <td>Team Smashers</td>
+                                <td class="wait-time" data-seconds="900">15:00</td>
+                                <td><span class="status-badge busy">Busy</span></td>
+                            </tr>
+                            <tr>
+                                <td class="player-name">Court 2</td>
+                                <td>Ace Kickers</td>
+                                <td class="wait-time" data-seconds="2700">45:00</td>
+                                <td><span class="status-badge busy">Busy</span></td>
+                            </tr>
+                            <tr>
+                                <td class="player-name">Court 3</td>
+                                <td>Solo Player A</td>
+                                <td class="wait-time" data-seconds="300">05:00</td>
+                                <td><span class="status-badge busy">Busy</span></td>
+                            </tr>
+                            <tr>
+                                <td class="player-name">Court 4</td>
+                                <td>--</td>
+                                <td class="wait-time" data-seconds="0">00:00</td>
+                                <td><span class="status-badge open">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- THE MODAL -->
+    <div id="courtDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 id="m-court-name">Court Details</h2>
+            </div>
+            <div class="modal-body">
+                <div class="detail-item">
+                    <span class="detail-label">Reserved By:</span>
+                    <span class="detail-value" id="m-user-name">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Approved By:</span>
+                    <span class="detail-value" id="m-staff-name" style="font-weight: 600; color: #27ae60;">---</span>
+                </div>
+
+                <!-- NEW: Payment Method Row -->
+                <div class="detail-item">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value" id="m-payment-method" style="font-weight: bold; color: #34495e;">---</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Payment Status:</span>
+                    <span id="m-payment-status" class="payment-badge">---</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="detail-label">Duration:</span>
+                    <span class="detail-value" id="m-hours">0 hrs</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Date & Time:</span>
+                    <span class="detail-value" id="m-date-time">---</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Rate:</span>
+                    <span class="detail-value">₱250.00 / hr</span>
+                </div>
+                <div class="total-price-row">
+                    <span class="detail-label">Total Amount:</span>
+                    <span class="price-tag" id="m-total-price">₱0.00</span>
+                </div>
+
+                <div class="payment-action" id="payment-action-container">
+                    <button class="btn-pay" id="btn-pay-now" onclick="processPayment()">
+                        <i class='bx bx-credit-card'></i> Pay Remaining balance
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Premiere Southpoint Badminton Court. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="Main2.js"></script>
+    <script src="Queue.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="Main.css">
+    <link rel="stylesheet" href="Admin.css">
+    <title>Admin Panel</title>
+</head>
+
+<body>
+
+
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="logo">
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Admin</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="Admin.html">
+                            <i class='bx bx-home-alt icon'></i>
+                            <span class="text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="EventManager.html">
+                            <i class='bx bx-calendar-event icon'></i>
+                            <span class="text">Event Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Reports.html">
+                            <i class='bx bxs-report icon'></i>
+                            <span class="text">Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coaches.html">
+                            <i class='bx bx-group icon'></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Players.html">
+                            <i class='bx bx-run icon'></i>
+                            <span class="text">Players</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class='bx bx-cog icon'></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li> 
+                    <a href="../Login Page/login.html">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="dash-content">
+            <div class="dash-header">
+                <h1>Admin Dashboard</h1>
+                <p>Real-time facility management and user oversight.</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="s-info"><span>Current Occupancy</span>
+                        <h2>40%</h2>
+                        <p class="trend">+4% <span>3 of 8 courts active</span></p>
+                    </div>
+                    <i class='bx bx-map-alt'></i>
+                </div>
+                <div class="stat-card">
+                    <div class="s-info"><span>Daily Revenue</span>
+                        <h2>P5,000</h2>
+                        <p class="trend">+12% <span>Since 6:00 AM</span></p>
+                    </div>
+                    <i class='bx bx-wallet'></i>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="court-area">
+                    <div class="toolbar">
+                        <div class="view-pill"><i class='bx bx-list-ul'></i> Live Court View</div>
+                        <div class="search-wrapper">
+                            <i class='bx bx-search'></i>
+                            <input type="text" id="courtSearch" placeholder="Search courts...">
+                            <button class="filter-ico"><i class='bx bx-slider-alt'></i></button>
+                        </div>
+                    </div>
+                    <div class="court-grid" id="courtGrid">
+                        <!--Nasa js ang laman-->
+                    </div>
+                </div>
+
+                <div class="widget-area">
+                    <div class="widget-box">
+                        <div class="w-header"><i class='bx bx-calendar'></i> Calendar</div>
+                        <div class="calendar-widget">
+                            <div class="cal-month" id="calMonth"></div>
+                            <div class="cal-grid" id="calGrid">
+                                <div>S</div>
+                                <div>M</div>
+                                <div>T</div>
+                                <div>W</div>
+                                <div>T</div>
+                                <div>F</div>
+                                <div>S</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="widget-box">
+                        <div class="w-header"><i class='bx bx-cog'></i> Operations</div>
+                        <div class="ops-form">
+                            <label>Operating Hours</label>
+                            <div class="time-set">
+                                <span>Weekday</span>
+                                <div class="inputs"><input type="time" value="06:00"> - <input type="time"
+                                        value="23:00"></div>
+                            </div>
+                            <div class="time-set">
+                                <span>Weekend</span>
+                                <div class="inputs"><input type="time" value="07:00"> - <input type="time"
+                                        value="00:00"></div>
+                            </div>
+                            <button class="apply-ops-btn" onclick="openConfirm('ops')">Apply Schedule</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modalTitle">Confirmation</h3>
+            <p id="modalText">Are you sure you want to perform this action?</p>
+            <div class="modal-footer">
+                <button class="m-btn-cancel" onclick="closeConfirm()">Cancel</button>
+                <button class="m-btn-confirm" id="modalConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        © 2026 Premiere Southpoint Badminton Court All rights reserved.
+    </footer>
+
+    <script src="Main.js"></script>
+    <script src="Admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Tournaments - Southpoint</title>
+    <link rel="stylesheet" href="Main2.css">
+    <link rel="stylesheet" href="Event.css">
+    <link rel="stylesheet" href="Tournament.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="/components/logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Player</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="player.html">
+                            <i class='bx bx-user icon'></i><span class="text">Profile</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="CourtList.html">
+                            <i class='bx bx-detail icon'></i><span class="text">Court list</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Queue.html">
+                            <i class='bx bxs-group icon'></i>
+                            <span class="text">Queue Management</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Tournament.html">
+                            <i class='bx bx-trophy icon'></i>
+                            <span class="text">Tournaments</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coach.html">
+                            <i class='bx bx-user-voice icon'></i><span class="text">Coaches</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class='bx bx-cog icon'></i><span class="text">Settings</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li><a href="#">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span></a></li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <section class="home">
+        <div class="event-wrapper">
+
+            <div class="event-header">
+                <h1>Tournament Center</h1>
+                <p>View live brackets and upcoming event registrations.</p>
+            </div>
+
+            <!-- DYNAMIC ANNOUNCEMENT / JOIN SECTION -->
+            <div id="adSection" class="player-ad-card" style="display: none;">
+                <div class="ad-content">
+                    <div class="ad-text">
+                        <span class="badge" id="regBadge">New Event</span>
+                        <h2 id="displayAdTitle">Tournament Title</h2>
+                        <p id="displayAdDesc">Tournament Description</p>
+                    </div>
+
+                    <!-- REWRITTEN FEATURE: Registration Controls -->
+                    <div class="registration-controls" id="regControls">
+                        <!-- Initial Join Button -->
+                        <button class="btn-join" id="joinBtn" onclick="registerPlayer()">
+                            <i class='bx bx-edit'></i> Register Now
+                        </button>
+
+                        <!-- Registered State (Hidden by default) -->
+                        <div id="registeredUI"
+                            style="display: none; flex-direction: column; gap: 8px; align-items: flex-end;">
+                            <div class="btn-joined-status">
+                                <i class='bx bx-check-double'></i> Registered
+                            </div>
+                            <button class="btn-leave" onclick="leaveTournament()">
+                                <i class='bx bx-log-out-circle'></i> Leave Tournament
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE BRACKET VIEW -->
+            <div class="section-title">
+                <i class='bx bx-network-chart'></i>
+                <span>Live Tournament Bracket</span>
+            </div>
+
+            <div class="bracket-container" id="playerBracketDisplay">
+                <div class="empty-state">
+                    <i class='bx bx-calendar-x'></i>
+                    <p>No active tournament bracket to display.</p>
+                    <span>Check back soon for updates from the Admin!</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2026 Premiere Southpoint Badminton Court All rights reserved.
+    </footer>
+
+    <script src="Main2.js"></script>
+    <script src="Tournament.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Player Profile | Southpoint</title>
+    <link rel="stylesheet" href="Main2.css">
+    <link rel="stylesheet" href="Player.css">
+</head>
+
+<body>
+
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="logo">
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Player</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="player.html">
+                            <i class='bx bx-user icon'></i>
+                            <span class="text">Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="CourtList.html">
+                            <i class='bx bx-detail icon'></i>
+                            <span class="text">Court list</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Queue.html">
+                            <i class='bx bxs-group icon'></i>
+                            <span class="text">Queue Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Tournament.html">
+                            <i class='bx bx-trophy icon'></i>
+                            <span class="text">Tournaments</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coach.html">
+                            <i class='bx bx-user-voice icon'></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class='bx bx-cog icon'></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li>
+                    <a href="#">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <section class="home">
+        <div class="profile-header-tab">
+            <div class="header-content">
+                <div class="title-group">
+                    <div class="title-text">
+                        <h1>Player Profile</h1>
+                        <p>Manage your personal stats and training progress</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="card profile-hero">
+                <div class="avatar-wrapper" id="avatarTrigger">
+                    <img src="" alt="Profile Preview" id="avatarPreview">
+                    <div class="avatar-placeholder">
+                        <i class='bx bx-user'></i>
+                    </div>
+                    <div class="avatar-hover">
+                        <i class='bx bx-camera'></i>
+                    </div>
+                    <input type="file" id="avatarInput" hidden accept="image/*">
+                </div>
+
+                <div class="profile-info">
+                    <div class="name-section">
+                        <h1>John Doe</h1>
+                        <span class="badge-sub">24 years old • Male</span>
+                    </div>
+                    <p class="location"><i class='bx bx-map'></i> 123 Southpoint Ave, City District</p>
+                    <div class="level-tag">
+                        <span class="lvl-num">Level 3</span>
+                        <span class="lvl-name">Intermediate-Advanced</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Physical Stats -->
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-run'></i> Physical Attributes</h3>
+                    <div id="statsList" class="stats-container">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+
+                <!-- Level Requirements -->
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-trending-up'></i> Level 4 Requirements</h3>
+                    <div class="req-list">
+                        <div class="req-item done">
+                            <i class='bx bxs-check-circle'></i>
+                            <span>Matches: 148 / 100</span>
+                        </div>
+                        <div class="req-item done">
+                            <i class='bx bxs-check-circle'></i>
+                            <span>Win Rate: 76% / 60%</span>
+                        </div>
+                        <div class="req-item alert">
+                            <i class='bx bxs-info-circle'></i>
+                            <span>Avg Stats: 77% / 80%</span>
+                        </div>
+                        <div class="req-item wait">
+                            <i class='bx bxs-lock'></i>
+                            <span>Coach Approval: Pending</span>
+                        </div>
+                    </div>
+                    <div class="progress-section">
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 75%;"></div>
+                        </div>
+                        <small>75% to Level 4</small>
+                    </div>
+                </div>
+
+                <!-- Coach Recommendations -->
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-user-voice'></i> Recommended Coaches</h3>
+                    <div id="coachList" class="coach-container">
+                        <!-- JS injected based on lowest stats -->
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bxs-bot'></i> AI Training Insights</h3>
+                    <div id="aiContent">
+                        <!-- JS injected -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2026 Premiere Southpoint Badminton Court All rights reserved.
+    </footer>
+
+    <script src="Main2.js"></script>
+    <script src="Player.js"></script>
+</body>
+
+</html>

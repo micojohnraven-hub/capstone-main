@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="Main.css">
+    <link rel="stylesheet" href="Settings.css">
+
+    <title>Admin Panel</title>
+</head>
+
+<body>
+    
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="logo">
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Admin</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="Admin.html">
+                            <i class='bx bx-home-alt icon'></i>
+                            <span class="text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="EventManager.html">
+                            <i class='bx bx-calendar-event icon'></i>
+                            <span class="text">Event Manager</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Reports.html">
+                            <i class='bx bxs-report icon'></i>
+                            <span class="text">Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coaches.html">
+                            <i class='bx bx-group icon'></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Players.html">
+                            <i class='bx bx-run icon'></i>
+                            <span class="text">Players</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html" class="active">
+                            <i class='bx bx-cog icon'></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li>
+                    <a href="#">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="settings-page">
+            <div class="settings-container">
+
+                <div class="settings-nav-wrapper">
+                    <nav class="settings-nav">
+                        <a href="#security" class="settings-link active" data-section="security">
+                            <i class='bx bx-shield-quarter'></i> Security
+                        </a>
+                        <a href="#users" class="settings-link" data-section="users">
+                            <i class='bx bx-group'></i> User & Access
+                        </a>
+                        <a href="#logs" class="settings-link" data-section="logs">
+                            <i class='bx bx-list-ul'></i> Monitoring & Logs
+                        </a>
+                    </nav>
+                </div>
+
+                <section class="settings-main">
+                    <!-- Security Section -->
+                    <div id="security" class="tab-content active">
+                        <div class="section-header">
+                            <h2>Security Settings</h2>
+                            <p>Manage authentication and access protocols.</p>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Password Policy</h3>
+                            <div class="settings-form-row">
+                                <div class="row-info">
+                                    <h4>Minimum Password Length</h4>
+                                    <p>Recommended length is 12 characters.</p>
+                                </div>
+                                <input type="number" id="min-password" value="12" min="8"
+                                    style="width: 80px; padding: 8px; border-radius: 8px; border: 1px solid #ddd;">
+                            </div>
+                            <div class="settings-form-row">
+                                <div class="row-info">
+                                    <h4>Require Complexity</h4>
+                                    <p>Force symbols and numbers in passwords.</p>
+                                </div>
+                                <label class="settings-switch">
+                                    <input type="checkbox" id="complexity-toggle" checked>
+                                    <span class="settings-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Two-Factor Authentication</h3>
+                            <div class="settings-form-row">
+                                <div class="row-info">
+                                    <h4>SMS Authentication</h4>
+                                    <p>Verification codes via mobile device.</p>
+                                </div>
+                                <label class="settings-switch">
+                                    <input type="checkbox" id="mfa-toggle" checked>
+                                    <span class="settings-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-form-row">
+                                <div class="row-info">
+                                    <h4>Email Authentication</h4>
+                                    <p>Send a secure verification code to primary email.</p>
+                                </div>
+                                <label class="settings-switch">
+                                    <input type="checkbox" id="email-auth-toggle" checked>
+                                    <span class="settings-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <button class="settings-btn-primary">Save Security Config</button>
+                    </div>
+
+                    <!-- User Section -->
+                    <div id="users" class="tab-content">
+                        <div class="section-header">
+                            <h2>User & Access Management</h2>
+                            <p>Manage system administrative roles and permissions.</p>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Active Accounts</h3>
+                            <div class="table-container">
+                                <table class="user-table">
+                                    <thead>
+                                        <tr>
+                                            <th>User Info</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th style="text-align: right;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userTableBody">
+                                        <tr>
+                                            <td>
+                                                <div class="user-info">
+                                                    <div class="user-avatar">AR</div>
+                                                    <div>
+                                                        <div style="font-weight: 600;">Admin_Root</div>
+                                                        <div style="font-size: 0.8rem; color: #64748b;">
+                                                            root@southpoint.com</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td><span class="role-badge admin">Admin</span></td>
+                                            <td><span style="color: #10b981;">● Active</span></td>
+                                            <td style="text-align: right;"><i class='bx bx-dots-vertical-rounded'
+                                                    style="cursor: pointer;"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn-add" id="openUserModal">+ Create New Account</button>
+                        </div>
+                    </div>
+
+                    <!-- Logs Section -->
+                    <div id="logs" class="tab-content">
+                        <div class="section-header">
+                            <h2>Monitoring & Logs</h2>
+                            <p>Review system activity and security events.</p>
+                        </div>
+                        <div class="settings-card">
+                            <div class="logs-header">
+                                <h3>Recent Activity</h3>
+                                <button class="logs-refresh-btn"><i class='bx bx-refresh'></i> Refresh</button>
+                            </div>
+                            <div class="logs-list" id="logsList">
+                                <!-- Modern Log Item -->
+                                <div class="log-item critical">
+                                    <div class="log-icon"><i class='bx bx-error-alt'></i></div>
+                                    <div class="log-details">
+                                        <span class="log-action">Failed login attempt</span>
+                                        <span class="log-meta">IP: 192.168.1.45 • Chrome on Windows</span>
+                                        <span class="log-time">2 mins ago</span>
+                                    </div>
+                                    <div class="log-status-badge badge-danger">Blocked</div>
+                                </div>
+                                <div class="log-item success">
+                                    <div class="log-icon"><i class='bx bx-check-shield'></i></div>
+                                    <div class="log-details">
+                                        <span class="log-action">Email Authentication Enabled</span>
+                                        <span class="log-meta">Security policy updated by Admin_Root</span>
+                                        <span class="log-time">Oct 27, 08:30 AM</span>
+                                    </div>
+                                    <div class="log-status-badge badge-success">Success</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Account Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <h2>Create New Account</h2>
+            <div class="modal-body">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
+                    <input type="text" id="newUserName" placeholder="Enter full name"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <!-- EMAIL FIELD ADDED HERE -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
+                    <input type="email" id="newUserEmail" placeholder="example@southpoint.com"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Role</label>
+                    <select id="newUserRole"
+                        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                        <option value="Staff">Staff</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="settings-btn-primary" id="saveUserBtn" style="flex: 1;">Create</button>
+                <button id="closeUserModal"
+                    style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-weight: 600;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        © 2026 Premiere Southpoint Badminton Court All rights reserved.
+    </footer>
+
+    <script src="Main.js"></script>
+    <script src="Settings.js"></script>
+</body>
+
+</html>

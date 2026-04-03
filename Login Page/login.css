@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Poppins', sans-serif; 
+}
+
+body {
+    background: url('logobg.jpeg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    width: 100vw;
+    display: flex; /* This centers the content */
+    align-items: center; /* Vertical center */
+    justify-content: center; /* Horizontal center */
+    overflow: hidden;
+}
+
+/* Glassmorphism Login Card */
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.07); /* Semi-transparent white */
+    backdrop-filter: blur(20px); /* The "frosted glass" effect */
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 50px 35px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+/* Role Selector Styles */
+.role-selector {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px;
+    border-radius: 50px;
+    margin-bottom: 25px;
+}
+
+.role-selector input { display: none; }
+.role-selector label {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.role-selector input:checked + label {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Input Fields */
+.input-group {
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    color: #fff;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.input-group input:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Eye Icon for Password */
+.password-group i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Login Button - Metallic Silver Gradient */
+.btn-login {
+    width: 100%;
+    margin-top: 5px;
+    padding: 15px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(180deg, #d4d4d4 0%, #919191 100%);
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #ffffff 0%, #b8b8b8 100%);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Links and Footer */
+.forgot-pass { margin-top: 20px; }
+.forgot-pass a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.login-footer {
+    margin-top: 30px;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 11px;
+}
+
+.login-footer a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}

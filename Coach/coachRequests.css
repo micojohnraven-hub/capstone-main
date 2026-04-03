@@ -1,0 +1,226 @@
+@import url('coachMain.css');
+
+/* --- General Content Styling --- */
+.content-section {
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- PART 1: Pending Requests Cards (Kept Normal) --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.custom-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.badge-pending { background: #fef3c7; color: #f59e0b; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.card-actions { display: flex; gap: 10px; }
+.btn-accept { background: #2ecc71; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; cursor: pointer; font-weight: 600; }
+.btn-decline { background: #e74c3c; color: white; border: none; padding: 10px; border-radius: 8px; flex: 1; cursor: pointer; font-weight: 600; }
+
+/* --- PART 2: MAXIMIZED PLAYER DATABASE (MATCHES SCREENSHOT) --- */
+
+.maximized-container {
+    max-width: 100% !important; /* Forces container to fill dashboard */
+    width: 100% !important;
+    margin: 0 !important;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px !important;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02) !important;
+}
+
+/* Search Bar Styling */
+.db-header { margin-bottom: 25px; }
+.search-box { position: relative; width: 100%; max-width: 400px; height: 45px; }
+.search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #94a3b8; }
+.search-box input { height: 100%; width: 100%; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; padding: 0 20px 0 45px; font-size: 14px; outline: none; }
+.search-box input:focus { border-color: #3498db; background: #fff; }
+
+/* Table Design (Pill Rows) */
+.table-container { width: 100%; }
+table { width: 100%; border-collapse: separate !important; border-spacing: 0 10px !important; }
+table th { color: #94a3b8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 20px; text-align: left; border: none !important; }
+
+/* The Row "Pill" Shape */
+table td { background: #fff; padding: 18px 20px; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; color: #475569; font-size: 15px; }
+table td:first-child { border-left: 1px solid #f1f5f9; border-radius: 10px 0 0 10px; }
+table td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 10px 10px 0; }
+
+.p-name { font-weight: 600; color: #1a1a2e; }
+
+/* Win Rate Bar Styling */
+.win-rate-wrapper { width: 140px; }
+.rate-text { font-size: 11px; font-weight: 800; color: #1e293b; margin-bottom: 4px; display: block; }
+.rate-bar { height: 7px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+.rate-bar .fill { background: #22c55e; height: 100%; border-radius: 10px; }
+
+/* Badges (Uppercase text) */
+.badge { background: transparent !important; font-size: 10px !important; font-weight: 900 !important; color: #1a1a2e !important; text-transform: uppercase; }
+
+/* Action Button (Light Blue Box with Eye Icon) */
+.action-btn.view {
+    background: #e0f2fe; /* Light blue box */
+    color: #3498db;    /* Blue icon */
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: 0.2s;
+}
+.action-btn.view:hover { background: #3498db; color: #fff; }
+
+/* Pagination Buttons */
+.pagination-buttons button.active { background: #05b905; color: white; border: none; width: 30px; height: 30px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.pagination-info { font-size: 14px; color: #64748b; font-weight: 500; margin-bottom: 10px; }
+
+/* --- PART 3: PLAYER DETAIL MODAL (NEW) --- */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Darker background */
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 9999 !important; /* Forces it to the very front */
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 750px;
+    border-radius: 15px;
+    padding: 25px;
+    animation: slideDown 0.3s ease-out;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+.player-profile-summary { display: flex; gap: 15px; align-items: center; }
+.modal-avatar i { font-size: 45px; color: #3498db; }
+.modal-title-info h2 { margin: 0; font-size: 20px; color: #1a1a2e; }
+.modal-title-info p { margin: 0; color: #64748b; font-size: 13px; }
+
+.close-modal { background: none; border: none; font-size: 24px; cursor: pointer; color: #94a3b8; }
+
+/* Modal Grid Layout */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.stat-card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1e293b;
+}
+
+/* Physical Attribute Bars (Stamina, Agility, etc.) */
+.attribute-item { margin-bottom: 15px; }
+.attr-label { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 12px; 
+    font-weight: 700; 
+    margin-bottom: 6px; 
+    color: #475569;
+    text-transform: uppercase;
+}
+.attr-bar { 
+    height: 8px; 
+    background: #e2e8f0; 
+    border-radius: 10px; 
+    overflow: hidden; 
+}
+.attr-bar .fill { 
+    background: #3498db; /* Blue for physical stats */
+    height: 100%; 
+    border-radius: 10px; 
+}
+
+/* Level Progress Specifics */
+.progress-section small {
+    display: block;
+    margin-top: 8px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Modal Footer Buttons */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 20px;
+}
+
+.btn-primary { 
+    background: #3498db; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+}
+
+.btn-secondary { 
+    background: #f1f5f9; 
+    color: #475569; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+}

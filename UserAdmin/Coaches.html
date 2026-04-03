@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="Main.css">
+    <link rel="stylesheet" href="Coaches.css">
+
+    <title>Admin Panel - Coach Database</title>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image">
+                    <img src="/components/logo.jpg" alt="logo">
+                </span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Admin</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="Admin.html"><i class='bx bx-home-alt icon'></i><span class="text">Dashboard</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="EventManager.html"><i class='bx bx-calendar-event icon'></i><span class="text">Event
+                                Manager</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Reports.html"><i class='bx bxs-report icon'></i><span class="text">Reports</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coaches.html" class="active"><i class='bx bx-group icon'></i><span
+                                class="text">Coaches</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Players.html"><i class='bx bx-run icon'></i><span class="text">Players</span></a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html"><i class='bx bx-cog icon'></i><span class="text">Settings</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li>
+                    <a href="#"><i class='bx bx-log-out icon'></i><span class="text">Logout</span></a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <section class="home">
+        <div class="text">Coach Database</div>
+
+        <div class="container">
+            <!-- Search and Action Header -->
+            <div class="db-header">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="coachSearchInput" placeholder="Search coach name or residency...">
+                </div>
+                <button class="add-btn" id="openModalBtn">
+                    <i class='bx bx-plus-circle'></i> Add New Coach
+                </button>
+            </div>
+
+            <!-- Table Container -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Coach Name</th>
+                            <th>Age</th>
+                            <th>Sex</th>
+                            <th>Residency</th>
+                            <th>Contact / Email</th>
+                            <th style="text-align: center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coachTableBody">
+                        <!-- JS injects rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination and Info -->
+            <div class="pagination-container">
+                <div class="pagination-info">
+                    Showing <span id="showingStart">0</span> to
+                    <span id="showingEnd">0</span> of
+                    <span id="totalEntries">0</span> coaches
+                </div>
+                <div class="pagination-buttons" id="paginationBtns">
+                    <!-- JS injects buttons here -->
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            © 2026 Premiere Southpoint Badminton Court All rights reserved.
+        </footer>
+    </section>
+
+    <!-- MODAL 1: ADD NEW COACH -->
+    <div id="coachModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Add Coach Account</h3>
+            <p>Fill in the details below to create a new coach account.</p>
+
+            <form id="coachForm">
+                <div class="duration-section" style="display: block;">
+                    <label class="duration-label">Full Name</label>
+                    <input type="text" id="coachName" class="time-input" placeholder="Enter full name" required
+                        style="margin-bottom: 15px;">
+
+                    <div class="duration-grid" style="margin-bottom: 15px;">
+                        <div class="duration-field">
+                            <span class="unit-text">AGE</span>
+                            <input type="number" id="coachAge" class="time-input" placeholder="Age" required>
+                        </div>
+                        <div class="duration-field">
+                            <span class="unit-text">SEX</span>
+                            <select id="coachSex" class="time-input">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label class="duration-label">Residency</label>
+                    <input type="text" id="coachResidency" class="time-input" placeholder="Address" required
+                        style="margin-bottom: 15px;">
+
+                    <!-- NEW ACCOUNT FIELDS -->
+                    <label class="duration-label">Mobile Number</label>
+                    <input type="tel" id="coachPhone" class="time-input" placeholder="09123456789" required
+                        style="margin-bottom: 15px;">
+
+                    <label class="duration-label">Email Address (Username)</label>
+                    <input type="email" id="coachEmail" class="time-input" placeholder="coach@example.com" required
+                        style="margin-bottom: 15px;">
+
+                    <label class="duration-label">Account Password</label>
+                    <input type="password" id="coachPassword" class="time-input" placeholder="Set temporary password"
+                        required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="modal-btn btn-cancel" id="closeModal">Cancel</button>
+                    <button type="submit" class="modal-btn btn-confirm">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: DELETE CONFIRMATION -->
+    <div id="deleteConfirmModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <div style="font-size: 50px; color: #e11d48; margin-bottom: 15px;">
+                <i class='bx bx-error-circle'></i>
+            </div>
+            <h3 style="margin-bottom: 10px;">Remove Coach?</h3>
+            <p style="color: #64748b; font-size: 0.9rem; line-height: 1.5; margin-bottom: 25px;">
+                Are you sure you want to delete this coach? This action cannot be undone.
+            </p>
+
+            <div class="modal-footer" style="justify-content: center; gap: 12px;">
+                <button type="button" class="modal-btn btn-cancel" id="cancelDeleteBtn" style="flex: 1;">No,
+                    Keep</button>
+                <button type="button" class="modal-btn btn-confirm" id="confirmDeleteBtn"
+                    style="flex: 1; background-color: #e11d48;">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Main.js"></script>
+    <script src="Coaches.js"></script>
+</body>
+
+</html>

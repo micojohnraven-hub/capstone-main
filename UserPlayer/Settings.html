@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Boxicons CSS -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Settings - Southpoint</title>
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="Main2.css">
+    <link rel="stylesheet" href="Settings.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="/components/logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Player</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="player.html">
+                            <i class='bx bx-user icon'></i>
+                            <span class="text">Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="CourtList.html">
+                            <i class='bx bx-detail icon'></i>
+                            <span class="text">Court list</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Queue.html">
+                            <i class='bx bxs-group icon'></i>
+                            <span class="text">Queue Management</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Tournament.html">
+                            <i class='bx bx-trophy icon'></i>
+                            <span class="text">Tournaments</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Coach.html">
+                            <i class='bx bx-user-voice icon'></i>
+                            <span class="text">Coaches</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="Settings.html">
+                            <i class='bx bx-cog icon'></i>
+                            <span class="text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bottom-content">
+                <li><a href="#">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a></li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <section class="home">
+        <div class="settings-wrapper">
+            <div class="settings-header">
+                <h1>Account Settings</h1>
+                <p>Manage your account details, security, and app preferences.</p>
+            </div>
+
+            <div class="settings-grid">
+                <!-- Profile Section -->
+                <div class="settings-card">
+                    <div class="card-title">
+                        <i class='bx bx-user'></i>
+                        <h3>Public Profile</h3>
+                    </div>
+                    <form id="profileForm">
+                        <div class="profile-pic-uploader">
+                            <img src="/components/default-avatar.png" id="avatarPreview" alt="Profile Picture">
+                            <div class="upload-controls">
+                                <label for="fileUpload" class="btn-outline">Change Photo</label>
+                                <input type="file" id="fileUpload" hidden accept="image/*">
+                                <span>JPG or PNG. Max 2MB.</span>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-box">
+                                <label>Full Name</label>
+                                <input type="text" placeholder="Your Name" value="John Doe">
+                            </div>
+                            <div class="input-box">
+                                <label>Username</label>
+                                <input type="text" placeholder="Username" value="johndoe_01">
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="email@example.com" value="player@southpoint.com">
+                        </div>
+
+                        <div class="input-box">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+63 000 000 0000">
+                        </div>
+
+                        <button type="submit" class="btn-save">Update Profile</button>
+                    </form>
+                </div>
+
+                <!-- Security Section -->
+                <div class="settings-card">
+                    <div class="card-title">
+                        <i class='bx bx-lock-alt'></i>
+                        <h3>Security</h3>
+                    </div>
+                    <form id="securityForm">
+                        <div class="input-box">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="••••••••">
+                        </div>
+                        <div class="input-box">
+                            <label>New Password</label>
+                            <input type="password" placeholder="Enter new password">
+                        </div>
+                        <div class="input-box">
+                            <label>Confirm Password</label>
+                            <input type="password" placeholder="Repeat new password">
+                        </div>
+                        <div class="security-info">
+                            <p><i class='bx bx-info-circle'></i> Password must be at least 8 characters long.</p>
+                        </div>
+                        <button type="submit" class="btn-save">Change Password</button>
+                    </form>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-card full-width">
+                    <div class="card-title">
+                        <i class='bx bx-bell'></i>
+                        <h3>Notification Preferences</h3>
+                    </div>
+                    <div class="preference-list">
+                        <div class="preference-item">
+                            <div class="pref-info">
+                                <strong>Tournament Alerts</strong>
+                                <p>Get notified when new tournaments are announced.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="pref-info">
+                                <strong>Queue Reminders</strong>
+                                <p>Receive a message 10 minutes before your court time.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="preference-item">
+                            <div class="pref-info">
+                                <strong>Email Marketing</strong>
+                                <p>Receive emails about court promos and events.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+ </section>
+
+            <footer class="footer">
+                © 2026 Premiere Southpoint Badminton Court All rights reserved.
+            </footer>
+        </div>
+    <script src="Main2.js"></script>
+    <script src="Settings.js"></script>
+</body>
+
+</html>

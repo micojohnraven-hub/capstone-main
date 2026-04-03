@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --body-color: #E4E9F7;
+    --sidebar-color: #FFF;
+    --primary-color: rgb(5, 185, 5);
+    --primary-color-light: rgb(67, 202, 67);
+    --primary-pale: #f0fff4;
+    --primary-border: #bbf7d0;
+    --text-color: #707070;
+    --text-dark: #1a1a2e;
+    --text-mid: #444;
+    --border-color: #e8eaf0;
+    --card-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    --card-shadow-hover: 0 6px 20px rgba(5, 185, 5, 0.1);
+    --danger: #ef4444;
+    --danger-pale: #fff5f5;
+    --warn: #f59e0b;
+    --clr-vacant: #22c55e;
+    --clr-occupied: #ef4444;
+    --clr-maint: #f59e0b;
+    --sidebar-close-width: 88px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --tran-02: all 0.2s ease;
+    --tran-03: all 0.3s ease;
+    --tran-05: all 0.5s ease;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+body {
+    background-color: var(--body-color);
+    color: var(--text-color);
+}
+
+/* 2. Layout Container */
+.settings-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* 3. Navigation Bar */
+.settings-nav-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.settings-nav {
+    display: flex;
+    background-color: var(--sidebar-color);
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: var(--s-shadow);
+}
+
+.settings-link {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    transition: var(--tran-05);
+    cursor: pointer;
+}
+
+.settings-link i {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+.settings-link:hover {
+    background-color: #f0f0f0;
+    color: var(--primary-color);
+}
+
+.settings-link.active {
+    background-color: var(--primary-color);
+    color: #ffffff !important;
+}
+
+/* 4. Tab Content Logic */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 5. Card Styling */
+.settings-card {
+    background-color: var(--sidebar-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--s-shadow);
+    margin-bottom: 25px;
+}
+
+.section-header {
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: var(--title-color);
+    font-size: 24px;
+}
+
+/* 6. Form Rows */
+.settings-form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.settings-form-row:last-child {
+    border-bottom: none;
+}
+
+.row-info h4 {
+    font-size: 16px;
+    color: var(--title-color);
+}
+
+/* 7. Buttons */
+.settings-btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tran-05);
+}
+
+.settings-btn-primary:hover {
+    background-color: var(--primary-color-light);
+}
+
+.btn-add {
+    width: 100%;
+    padding: 15px;
+    background-color: transparent;
+    border: 2px dashed #cccccc;
+    border-radius: 10px;
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* 8. User Table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th {
+    text-align: left;
+    padding: 15px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #aaa;
+    border-bottom: 2px solid var(--body-color);
+}
+
+.user-table td {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background-color: var(--primary-color-light);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+.role-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.role-badge.admin {
+    background-color: #e6f9ec;
+    color: var(--clr-done);
+}
+
+.role-badge.staff {
+    background-color: #f1f5f9;
+    color: var(--text-color);
+}
+
+/* 10. Switch Styling */
+.settings-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.settings-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.settings-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 34px;
+    transition: 0.4s;
+}
+
+.settings-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+input:checked+.settings-slider {
+    background-color: var(--primary-color);
+}
+
+input:checked+.settings-slider:before {
+    transform: translateX(20px);
+}
+
+/* 12. MODAL STYLES (Fixes the "Out of Container" issue) */
+.modal {
+    display: none;
+    /* Controlled by JS */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+/* When this class is added via JS, modal shows */
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+.logs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logs-refresh-btn {
+    background: #f1f5f9;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.logs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.log-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.log-item:hover {
+    transform: translateX(5px);
+    border-color: var(--primary-color-light);
+}
+
+.log-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 15px;
+}
+
+/* Log Colors */
+.log-item.critical .log-icon {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.log-item.success .log-icon {
+    background: #dcfce7;
+    color: #10b981;
+}
+
+.log-item.warning .log-icon {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.log-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.log-action {
+    font-weight: 600;
+    color: var(--title-color);
+    font-size: 15px;
+}
+
+.log-meta {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.log-time {
+    font-size: 11px;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.log-status-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-danger {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.badge-success {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+/* Modal Input Focus */
+.modal-body input:focus {
+    outline: none;
+    border-color: var(--primary-color) !important;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

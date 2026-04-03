@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="employeeRole.css">
+    <title>Employee Portal | Southpoint</title>
+</head>
+<body>
+
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Staff Monitor</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link">
+                        <a href="#" class="active" onclick="showSection('reservations', this)">
+                            <i class='bx bx-book-content icon'></i>
+                            <span class="text">Reservations</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="#" onclick="showSection('queue', this)">
+                            <i class='bx bx-map-alt icon'></i>
+                            <span class="text">Live Court Map</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="#" onclick="showSection('tournament', this)">
+                            <i class='bx bx-trophy icon'></i>
+                            <span class="text">Tournament Day</span>
+                        </a>
+                    </li>
+                    <li class="nav-link">
+                        <a href="#" onclick="showSection('manual', this)">
+                            <i class='bx bx-wrench icon'></i>
+                            <span class="text">Manual Ops</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li> 
+                    <a href="../Login Page/login.html">
+                    <i class='bx bx-log-out icon'></i>
+                    <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="dash-content">
+            <div class="dash-header">
+                <h1 id="sectionTitle">Reservation Monitor</h1>
+                <p id="sectionDesc">Manage and verify player bookings for today.</p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="s-info"><span>Pending Check-ins</span><h2>12</h2></div>
+                    <i class='bx bx-time-five'></i>
+                </div>
+                <div class="stat-card">
+                    <div class="s-info"><span>Avg Match Time</span><h2>42m</h2></div>
+                    <i class='bx bx-stopwatch'></i>
+                </div>
+                <div class="stat-card">
+                    <div class="s-info"><span>Active Courts</span><h2>6/8</h2></div>
+                    <i class='bx bx-run'></i>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="data-area">
+                    <div class="toolbar">
+                        <div class="view-pill" id="viewLabel">Active Reservations</div>
+                        <div class="search-wrapper">
+                            <i class='bx bx-search'></i>
+                            <input type="text" placeholder="Search players or courts...">
+                        </div>
+                    </div>
+                    
+                    <div class="list-container" id="dynamicContent">
+                        <!-- Content injected via JS -->
+                    </div>
+                </div>
+
+                <div class="widget-area">
+                    <div class="widget-box">
+                        <div class="w-header"><i class='bx bx-bolt-circle'></i> Quick Assist</div>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="openConfirm('maintenance')">
+                                <i class='bx bx-error-alt'></i> Report Court Issue
+                            </button>
+                            <button class="action-btn" onclick="openConfirm('cleanup')">
+                                <i class='bx bx-brush'></i> Request Cleanup
+                            </button>
+                            <button class="action-btn" onclick="openConfirm('incident')">
+                                <i class='bx bx-user-voice'></i> Log Player Incident
+                            </button>
+                            <button class="action-btn btn-emergency" onclick="openConfirm('emergency')">
+                                <i class='bx bxs-alarm-exclamation'></i> Manual Downtime
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="widget-box" style="margin-top: 20px;">
+                        <div class="w-header"><i class='bx bx-bell'></i> Live Alerts</div>
+                        <div id="alertFeed" class="alert-feed">
+                            <p style="font-size: 12px; color: #888;">No critical alerts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-card">
+            <h3 id="modalTitle">Confirm Action</h3>
+            <p id="modalText">Update status for this court?</p>
+            <div class="modal-footer">
+                <button class="m-btn-cancel" onclick="closeConfirm()">Cancel</button>
+                <button class="m-btn-confirm" onclick="closeConfirm()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="employeeRole.js"></script>
+</body>
+</html>

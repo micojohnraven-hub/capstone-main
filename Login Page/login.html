@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="login.css">
+    <title>Login | Southpoint</title>
+</head>
+<body>
+    <!-- Centered Login Container -->
+    <div class="login-container">
+        <div class="login-card">
+            <form id="loginForm">
+                <!-- Role Selection -->
+                <!-- Role Selection -->
+                <div class="role-selector">
+                    <input type="radio" name="role" value="coach" id="roleCoach" checked>
+                    <label for="roleCoach">COACH</label>
+
+                    <input type="radio" name="role" value="player" id="rolePlayer">
+                    <label for="rolePlayer">PLAYER</label>
+
+                    <input type="radio" name="role" value="Employee" id="roleEmployee">
+                    <label for="roleEmployee">EMPLOYEE</label>
+
+                    <input type="radio" name="role" value="UserAdmin" id="roleAdmin">
+                    <label for="roleAdmin">ADMIN</label>
+                </div>
+
+                <!-- Input Fields -->
+                <div class="input-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group password-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class='bx bx-low-vision'></i>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">LOGIN</button>
+                
+                <div class="forgot-pass">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#">Contact Admin</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

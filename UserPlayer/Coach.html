@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Coach Booking - Southpoint</title>
+    <link rel="stylesheet" href="Main2.css">
+    <link rel="stylesheet" href="Coach.css">
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="/components/logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">Player</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link"><a href="player.html"><i class='bx bx-user icon'></i><span class="text">Profile</span></a></li>
+                    <li class="nav-link"><a href="CourtList.html"><i class='bx bx-detail icon'></i><span class="text">Court list</span></a></li>
+                    <li class="nav-link"><a href="Queue.html"><i class='bx bxs-group icon'></i><span class="text">Queue Management</span></a></li>
+                    <li class="nav-link"><a href="Tournament.html"><i class='bx bx-trophy icon'></i><span class="text">Tournaments</span></a></li>
+                    <li class="nav-link active"><a href="Coach.html"><i class='bx bx-user-voice icon'></i><span class="text">Coaches</span></a></li>
+                    <li class="nav-link"><a href="Settings.html"><i class='bx bx-cog icon'></i><span class="text">Settings</span></a></li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li><a href="#"><i class='bx bx-log-out icon'></i><span class="text">Logout</span></a></li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD AREA -->
+    <section class="home">
+        <div class="container">
+            
+            <!-- PAGE HEADER & FILTERS -->
+            <div class="coach-header">
+                <div class="header-text">
+                    <h1>Coach Reservation</h1>
+                    <p>Select an expert coach for your next session. All sessions are <strong>₱1,000.00</strong></p>
+                </div>
+                <div class="filter-wrapper">
+                    <select id="expertiseFilter">
+                        <option value="all">All Specialties</option>
+                        <option value="Fundamental">Fundamental Basics</option>
+                        <option value="Offensive">Offensive Play</option>
+                        <option value="Defensive">Defensive Footwork</option>
+                        <option value="Tournament">Tournament Prep</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AI INSIGHT SECTION -->
+            <div class="ai-insights-container">
+                <div class="ai-header">
+                    <i class='bx bxs-bot ai-bot-icon'></i>
+                    <span class="ai-header-title">AI Session Insight</span>
+                </div>
+                <div class="ai-body">
+                    <div class="scan-icon"><i class='bx bx-line-chart' style="font-size: 30px; color: var(--primary-color);"></i></div>
+                    <div class="ai-text">
+                        <h4>Smart Recommendation</h4>
+                        <p>Based on your recent match history, we recommend booking a session with 
+                           <span class="recommendation-link" onclick="highlightSuggestedCoach(3)">Coach David Chen</span> 
+                           to improve your defensive court coverage.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COACH GRID: Populated via Coach.js -->
+            <div class="coach-grid" id="coachGrid"></div>
+        </div>
+
+        <!-- MODAL: INITIAL BOOKING FORM -->
+        <div id="bookingModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div class="modal-header-box">
+                    <h2>Reserve Session</h2>
+                    <p>Confirm your schedule and payment preference.</p>
+                </div>
+                
+                <div id="selectedCoachInfo"></div>
+
+                <form id="bookingForm">
+                    <div class="input-group">
+                        <label><i class='bx bx-calendar'></i> Preferred Date</label>
+                        <input type="date" id="sessionDate" class="modern-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label><i class='bx bx-time'></i> Time Slot</label>
+                        <select id="sessionTime" class="modern-date" required>
+                            <option value="">Select Time</option>
+                            <option>07:00 AM - 08:00 AM</option>
+                            <option>09:00 AM - 10:00 AM</option>
+                            <option>01:00 PM - 02:00 PM</option>
+                            <option>04:00 PM - 05:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Payment Method</label>
+                        <div class="payment-options">
+                            <label class="pay-card">
+                                <input type="radio" name="payment" value="E-wallet" checked>
+                                <div class="pay-box">
+                                    <i class='bx bxs-wallet'></i>
+                                    <span>E-Wallet</span>
+                                </div>
+                            </label>
+                            <label class="pay-card">
+                                <input type="radio" name="payment" value="Cash">
+                                <div class="pay-box">
+                                    <i class='bx bx-money'></i>
+                                    <span>Cash</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">Proceed to Payment</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL: E-WALLET QR CODE -->
+        <div id="qrModal" class="modal">
+            <div class="modal-content text-center">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div class="modal-header-box">
+                    <h2>E-Wallet Payment</h2>
+                    <p>Scan the QR below to pay <strong>₱1,000.00</strong></p>
+                </div>
+                <div class="qr-placeholder">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SouthpointCoachPayment" alt="QR Code">
+                </div>
+                <button class="primary-btn" onclick="processFinalPayment('E-Wallet')">I Have Sent Payment</button>
+                <button class="secondary-btn" onclick="backToBooking('qrModal')">Change Payment Method</button>
+            </div>
+        </div>
+
+        <!-- MODAL: CASH PAYMENT INSTRUCTIONS -->
+        <div id="cashModal" class="modal">
+            <div class="modal-content text-center">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <div class="modal-header-box">
+                    <h2>Cash at Counter</h2>
+                    <p>Confirm your booking and pay at the venue.</p>
+                </div>
+                <div class="receipt-box">
+                    <p style="font-size: 14px; color: #666;">Amount due upon arrival:</p>
+                    <p style="font-size: 24px; font-weight: 800; color: var(--text-dark);">₱1,000.00</p>
+                </div>
+                <button class="primary-btn" onclick="processFinalPayment('Cash')">Confirm Reservation</button>
+                <button class="secondary-btn" onclick="backToBooking('cashModal')">Change Payment Method</button>
+            </div>
+        </div>
+
+        <!-- MODAL: SUCCESS CONFIRMATION & RECEIPT -->
+        <div id="successModal" class="modal">
+            <div class="modal-content text-center">
+                <div class="success-check">
+                    <i class='bx bxs-check-circle'></i>
+                </div>
+                <h2>Success!</h2>
+                <p style="margin-bottom: 20px; color: #666;">Your reservation has been processed.</p>
+                
+                <div id="successDetails" class="receipt-box"></div>
+
+                <button class="primary-btn" onclick="location.reload()">Back to Dashboard</button>
+            </div>
+        </div>
+    
+    </section>
+
+    <footer class="footer">
+        <p>© 2026 Premiere Southpoint Badminton Court. All rights reserved.</p>
+    </footer>
+
+    <script src="Main2.js"></script>
+    <script src="Coach.js"></script>
+</body>
+</html>
