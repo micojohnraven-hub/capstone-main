@@ -22,12 +22,33 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: "Coach Sarah", specialty: "Agility", exp: "6 Years", img: "https://i.pravatar.cc/150?u=sarah" }
     ];
 
+    // NEW: Leaderboard Data
+    const leaderboardData = [
+        { rank: 1, name: "Marcus Rashford", pts: "2,840", img: "https://i.pravatar.cc/150?u=1" },
+        { rank: 2, name: "Elena Gilbert", pts: "2,710", img: "https://i.pravatar.cc/150?u=2" },
+        { rank: 3, name: "Kevin Chen", pts: "2,590", img: "https://i.pravatar.cc/150?u=3" },
+        { rank: 12, name: "John Doe (You)", pts: "1,950", img: "https://i.pravatar.cc/150?u=4", isMe: true }
+    ];
+
+    // NEW: Tournament Bulletin Data
+    const upcomingTournaments = [
+        {
+            month: "OCT",
+            day: "24",
+            title: "Southpoint Open 2026",
+            desc: "Men's Singles & Doubles • Prize Pool: $5,000",
+            slots: "8 Slots remaining"
+        }
+    ];
+
     //Avatar Handler
     const initAvatar = () => {
         const trigger = document.getElementById('avatarTrigger');
         const input = document.getElementById('avatarInput');
         const preview = document.getElementById('avatarPreview');
         const placeholder = document.querySelector('.avatar-placeholder');
+        if(!trigger) return;
+        
         trigger.addEventListener('click', () => input.click());
         input.addEventListener('change', (e) => {
             const file = e.target.files[0];
@@ -41,6 +62,40 @@ document.addEventListener("DOMContentLoaded", () => {
                 reader.readAsDataURL(file);
             }
         });
+    };
+
+    // NEW: Leaderboard Renderer
+    const renderLeaderboard = () => {
+        const container = document.getElementById('leaderboardList');
+        if (!container) return;
+        container.innerHTML = leaderboardData.map(player => `
+            <div class="rank-item ${player.isMe ? 'is-me' : ''}">
+                <div class="rank-num">#${player.rank}</div>
+                <img src="${player.img}" class="rank-img" alt="player">
+                <div class="rank-name">${player.name}</div>
+                <div class="rank-pts">${player.pts} pts</div>
+            </div>
+        `).join('');
+    };
+
+    // NEW: Bulletin Board Renderer
+    const renderBulletin = () => {
+        const container = document.querySelector('.bulletin-body');
+        if (!container) return;
+        container.innerHTML = upcomingTournaments.map(event => `
+            <div class="event-card">
+                <div class="event-date">
+                    <span class="month">${event.month}</span>
+                    <span class="day">${event.day}</span>
+                </div>
+                <div class="event-details">
+                    <h4>${event.title}</h4>
+                    <p>${event.desc}</p>
+                    <span class="slots-left">${event.slots}</span>
+                </div>
+                <button class="register-btn">Join Tournament</button>
+            </div>
+        `).join('');
     };
 
     // Stats Renderer
@@ -65,13 +120,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const container = document.getElementById('coachList');
         if (!container) return;
 
-        // Find the player's lowest stat to suggest a specialized coach
         const lowestStatObj = [...playerData.stats].sort((a, b) => a.value - b.value)[0];
-        
         const recommendedCoach = coaches.find(c => c.specialty === lowestStatObj.label) || coaches[0];
-
         const secondaryCoach = coaches.find(c => c.name !== recommendedCoach.name);
-
         const selectedCoaches = [recommendedCoach, secondaryCoach];
 
         container.innerHTML = selectedCoaches.map(coach => `
@@ -106,8 +157,11 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     };
 
+    // Initialize all components
     initAvatar();
     renderStats();
     renderAI();
     renderCoaches();
+    renderLeaderboard();
+    renderBulletin();
 });

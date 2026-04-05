@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="systemAdmin.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <title>System Admin | Southpoint Control</title>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">System Administrator</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link"><a href="systemAdmin.html" class="active"><i class='bx bx-shield-quarter icon'></i><span class="text">Overwatch</span></a></li>
+                    <li class="nav-link"><a href="sysContent.html"><i class='bx bx-home-alt-2 icon'></i><span class="text">Homepage</span></a></li>
+                    <li class="nav-link"><a href="sysUsers.html"><i class='bx bx-user-pin icon'></i><span class="text">User Accounts</span></a></li>
+                    <li class="nav-link"><a href="sysLogs.html"><i class='bx bx-terminal icon'></i><span class="text">System Logs</span></a></li>
+                    <li class="nav-link"><a href="sysFixes.html"><i class='bx bx-wrench icon'></i><span class="text">Technical Fixes</span></a></li>
+                </ul>
+            </div>
+            <div class="bottom-content">
+                <li><a href="../Login Page/login.html"><i class='bx bx-log-out icon'></i><span class="text">Logout</span></a></li>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="home">
+        <div class="dash-header">
+            <h1>System Overwatch</h1>
+            <p>Monitor health, manage content, and assist users.</p>
+        </div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Server Uptime</span>
+                    <h2 class="optimal">99.9%</h2>
+                    <p>Status: <strong class="optimal">Optimal</strong></p>
+                </div>
+                <i class='bx bx-server'></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info"><span>Active Sessions</span><h2>342</h2><p>Global Traffic</p></div>
+                <i class='bx bx-pulse'></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info"><span>Technical Tickets</span><h2 class="critical">12</h2><p>Pending Fixes</p></div>
+                <i class='bx bx-bug'></i>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <section class="card content-manager">
+                <h2 class="section-title"><i class='bx bx-edit-alt'></i> Homepage Content</h2>
+                <div class="form-group">
+                    <label>Main Banner Headline</label>
+                    <input type="text" value="Experience the Best Badminton in the City">
+                </div>
+                <div class="form-group">
+                    <label>Announcement Text</label>
+                    <textarea rows="3">Tournament registration is now open for Season 4!</textarea>
+                </div>
+                <button class="btn-primary">Update Homepage</button>
+            </section>
+
+            <section class="card system-logs">
+                <h2 class="section-title"><i class='bx bx-list-ul'></i> Live System Activity</h2>
+                <div class="log-feed" id="logFeed">
+                    <div class="log-item warning">
+                        <span class="time">10:45 AM</span>
+                        <p><strong>Database:</strong> High latency detected in Court 3 queries.</p>
+                    </div>
+                    <div class="log-item error">
+                        <span class="time">10:30 AM</span>
+                        <p><strong>Error:</strong> API Timeout on payment gateway.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- USER TABLE -->
+        <section class="content-section">
+            <h2 class="section-title"><i class='bx bx-group'></i> Assist User Accounts</h2>
+            <div class="maximized-container">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USERNAME</th>
+                                <th>EMAIL</th>
+                                <th>ROLE</th>
+                                <th>LAST ACTIVE</th>
+                                <th style="text-align: center">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-name">Raven_Mico</td>
+                                <td>raven@southpoint.com</td>
+                                <td><span class="badge role-coach">Coach</span></td>
+                                <td>2 mins ago</td>
+                                <td style="text-align: center;">
+                                    <div class="action-btns">
+                                        <button class="action-btn fix"><i class='bx bx-key'></i></button>
+                                        <button class="action-btn delete"><i class='bx bx-trash'></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-name">John_Doe</td>
+                                <td>jdoe@gmail.com</td>
+                                <td><span class="badge role-player">Player</span></td>
+                                <td>1 hour ago</td>
+                                <td style="text-align: center;">
+                                    <div class="action-btns">
+                                        <button class="action-btn fix"><i class='bx bx-key'></i></button>
+                                        <button class="action-btn delete"><i class='bx bx-trash'></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="systemAdmin.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>

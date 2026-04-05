@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="systemAdmin.css"> 
+    <link rel="stylesheet" href="sysContent.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <title>Homepage Content | System Admin</title>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar">
+    <header>
+        <div class="image-text">
+            <span class="image"><img src="logo.jpg" alt="logo"></span>
+            <div class="text header-text">
+                <span class="name">Southpoint</span>
+                <span class="role">System Administrator</span>
+            </div>
+        </div>
+        <i class='bx bx-chevron-right toggle'></i>
+    </header>
+
+    <div class="menu-bar">
+        <div class="menu">
+            <ul class="menu-links">
+                <li class="nav-link"><a href="systemAdmin.html"><i class='bx bx-shield-quarter icon'></i><span class="text">Overwatch</span></a></li>
+                <li class="nav-link"><a href="sysContent.html"><i class='bx bx-home-alt icon'></i><span class="text">Homepage</span></a></li>
+                <li class="nav-link"><a href="sysUsers.html"><i class='bx bx-user-pin icon'></i><span class="text">User Accounts</span></a></li>
+                <li class="nav-link"><a href="sysLogs.html"><i class='bx bx-terminal icon'></i><span class="text">System Logs</span></a></li>
+                <li class="nav-link"><a href="sysFixes.html"><i class='bx bx-wrench icon'></i><span class="text">Technical Fixes</span></a></li>
+            </ul>
+        </div>
+
+        <div class="bottom-content">
+            <li class="nav-link">
+                <a href="../Login Page/login.html">
+                    <i class='bx bx-log-out icon'></i>
+                    <span class="text">Logout</span>
+                </a>
+            </li>
+        </div>
+    </div>
+</nav>
+
+    <main class="home">
+        <div class="dash-header">
+            <h1>Homepage Editor</h1>
+            <p>Update banner headlines, news items, and announcements for all users.</p>
+        </div>
+
+        <div class="editor-grid">
+            <!-- HERO SECTION EDITOR -->
+            <div class="card editor-card">
+                <h2 class="section-title"><i class='bx bx-layout'></i> Hero Section Settings</h2>
+                
+                <div class="form-group">
+                    <label>Main Banner Headline</label>
+                    <input type="text" id="headlineInput" value="Experience the Best Badminton in the City">
+                    <small>Maximum 60 characters recommended.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Sub-Headline / Description Text</label>
+                    <textarea rows="3" id="subtextInput">Premium courts, professional coaching, and a vibrant badminton community. Register now!</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Banner Background</label>
+                    <div class="image-upload-box">
+                        <i class='bx bx-image-add'></i>
+                        <span>Click to change banner image</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="publishChanges()">Save & Publish Changes</button>
+            </div>
+
+            <!-- VISIBILITY & STATUS -->
+            <div class="card sidebar-card">
+                <h2 class="section-title"><i class='bx bx-cog'></i> Visibility Controls</h2>
+                
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <strong>Public Access</strong>
+                        <p>Make homepage visible to visitors.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <strong>New Registrations</strong>
+                        <p>Enable/Disable the 'Sign Up' button.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="preview-box">
+                    <div class="preview-header">Live Preview Mockup</div>
+                    <div class="mock-hero">
+                        <div class="line"></div>
+                        <div class="line short"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RECENT ANNOUNCEMENTS TABLE (PILL DESIGN) -->
+        <section class="content-section" style="margin-top: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 class="section-title" style="margin: 0;"><i class='bx bx-list-ul'></i> Active Announcements</h2>
+                <button class="btn-primary" style="padding: 8px 15px; font-size: 13px;">+ New Post</button>
+            </div>
+            
+            <div class="maximized-container">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TITLE</th>
+                                <th>CATEGORY</th>
+                                <th>PUBLISHED</th>
+                                <th>EXPIRY</th>
+                                <th style="text-align: center">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-name">Season 4 Registration Open</td>
+                                <td><span class="badge">Events</span></td>
+                                <td>Oct 10, 2023</td>
+                                <td>Dec 20, 2023</td>
+                                <td style="text-align: center;">
+                                    <div class="action-btns">
+                                        <button class="action-btn fix"><i class='bx bx-pencil'></i></button>
+                                        <button class="action-btn delete"><i class='bx bx-trash'></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-name">New Court 5 Floor Repairs</td>
+                                <td><span class="badge" style="background: #fff7ed; color: #c2410c;">Urgent</span></td>
+                                <td>Oct 08, 2023</td>
+                                <td>Oct 15, 2023</td>
+                                <td style="text-align: center;">
+                                    <div class="action-btns">
+                                        <button class="action-btn fix"><i class='bx bx-pencil'></i></button>
+                                        <button class="action-btn delete"><i class='bx bx-trash'></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="systemAdmin.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>

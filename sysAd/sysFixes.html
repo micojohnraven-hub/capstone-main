@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="sysFixes.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <title>Technical Fixes | Southpoint Admin</title>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar close">
+        <header>
+            <div class="image-text">
+                <span class="image"><img src="logo.jpg" alt="logo"></span>
+                <div class="text header-text">
+                    <span class="name">Southpoint</span>
+                    <span class="role">System Administrator</span>
+                </div>
+            </div>
+            <i class='bx bx-chevron-right toggle'></i>
+        </header>
+
+        <div class="menu-bar">
+            <div class="menu">
+                <ul class="menu-links">
+                    <li class="nav-link"><a href="systemAdmin.html"><i class='bx bx-shield-quarter icon'></i><span class="text">Overwatch</span></a></li>
+                    <li class="nav-link"><a href="sysContent.html"><i class='bx bx-home-alt-2 icon'></i><span class="text">Homepage</span></a></li>
+                    <li class="nav-link"><a href="sysUsers.html"><i class='bx bx-user-pin icon'></i><span class="text">User Accounts</span></a></li>
+                    <li class="nav-link"><a href="sysLogs.html"><i class='bx bx-terminal icon'></i><span class="text">System Logs</span></a></li>
+                    <li class="nav-link"><a href="sysFixes.html"><i class='bx bx-wrench icon'></i><span class="text">Technical Fixes</span></a></li>
+                </ul>
+            </div>
+
+            <div class="bottom-content">
+                <li class="nav-link">
+                    <a href="../Login Page/login.html">
+                        <i class='bx bx-log-out icon'></i>
+                        <span class="text">Logout</span>
+                    </a>
+                </li>
+            </div>
+        </div>
+    </nav>
+
+    <main class="home">
+        <div class="dash-header">
+            <h1>Technical Maintenance Desk</h1>
+            <p>Manage infrastructure tickets, hardware overrides, and critical system patches.</p>
+        </div>
+
+        <!-- FIX STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Open Tickets</span>
+                    <h2 style="color: #ef4444;">12</h2>
+                </div>
+                <i class='bx bx-bug'></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Resolved Today</span>
+                    <h2>+08</h2>
+                </div>
+                <i class='bx bx-task-x'></i>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <span>Avg Fix Time</span>
+                    <h2>42m</h2>
+                </div>
+                <i class='bx bx-stopwatch'></i>
+            </div>
+        </div>
+
+        <!-- CONTROL BAR -->
+        <section class="content-section">
+            <div class="fix-header">
+                <div class="section-header-row">
+                    <h2 class="section-title"><i class='bx bx-list-ul'></i> Active Fix Requests</h2>
+                </div>
+                <button class="btn-primary" onclick="alert('Ticket created! Diagnostics assigned.')">
+                    <i class='bx bx-plus-circle'></i> New Ticket
+                </button>
+            </div>
+
+            <!-- FIX PILL TABLE -->
+            <div class="maximized-container">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TICKET ID</th>
+                                <th>COMPONENT</th>
+                                <th>ISSUE DESCRIPTION</th>
+                                <th>PRIORITY</th>
+                                <th style="text-align: center">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fixTableBody">
+                            <tr class="fix-row">
+                                <td>#FIX-8821</td>
+                                <td><span class="cat-label">PAYMENT API</span></td>
+                                <td class="p-name">E-wallet gateway timeout during peak hours</td>
+                                <td><span class="badge priority-critical">Critical</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn resolve" title="Start Fix" onclick="startFix(this)"><i class='bx bx-play-circle'></i></button>
+                                </td>
+                            </tr>
+                            <tr class="fix-row">
+                                <td>#FIX-7705</td>
+                                <td><span class="cat-label">HARDWARE</span></td>
+                                <td class="p-name">Court 05 smart-light sensor malfunction</td>
+                                <td><span class="badge priority-medium">Medium</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn resolve" title="Start Fix" onclick="startFix(this)"><i class='bx bx-play-circle'></i></button>
+                                </td>
+                            </tr>
+                            <tr class="fix-row">
+                                <td>#FIX-9912</td>
+                                <td><span class="cat-label">UI/UX</span></td>
+                                <td class="p-name">Mobile avatar cropping issue on Safari</td>
+                                <td><span class="badge priority-low">Low</span></td>
+                                <td style="text-align: center;">
+                                    <button class="action-btn resolve" title="Start Fix" onclick="startFix(this)"><i class='bx bx-play-circle'></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="sysFixes.js"></script>
+    <script src="sidebar.js"></script>
+</body>
+</html>

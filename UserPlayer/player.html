@@ -29,51 +29,16 @@
         <div class="menu-bar">
             <div class="menu">
                 <ul class="menu-links">
-                    <li class="nav-link">
-                        <a href="player.html">
-                            <i class='bx bx-user icon'></i>
-                            <span class="text">Profile</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="CourtList.html">
-                            <i class='bx bx-detail icon'></i>
-                            <span class="text">Court list</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="Queue.html">
-                            <i class='bx bxs-group icon'></i>
-                            <span class="text">Queue Management</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="Tournament.html">
-                            <i class='bx bx-trophy icon'></i>
-                            <span class="text">Tournaments</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="Coach.html">
-                            <i class='bx bx-user-voice icon'></i>
-                            <span class="text">Coaches</span>
-                        </a>
-                    </li>
-                    <li class="nav-link">
-                        <a href="Settings.html">
-                            <i class='bx bx-cog icon'></i>
-                            <span class="text">Settings</span>
-                        </a>
-                    </li>
+                    <li class="nav-link"><a href="player.html"><i class='bx bx-user icon'></i><span class="text">Profile</span></a></li>
+                    <li class="nav-link"><a href="CourtList.html"><i class='bx bx-detail icon'></i><span class="text">Court list</span></a></li>
+                    <li class="nav-link"><a href="Queue.html"><i class='bx bxs-group icon'></i><span class="text">Queue Management</span></a></li>
+                    <li class="nav-link"><a href="Tournament.html"><i class='bx bx-trophy icon'></i><span class="text">Tournaments</span></a></li>
+                    <li class="nav-link"><a href="Coach.html"><i class='bx bx-user-voice icon'></i><span class="text">Coaches</span></a></li>
+                    <li class="nav-link"><a href="Settings.html"><i class='bx bx-cog icon'></i><span class="text">Settings</span></a></li>
                 </ul>
             </div>
             <div class="bottom-content">
-                <li>
-                    <a href="#">
-                        <i class='bx bx-log-out icon'></i>
-                        <span class="text">Logout</span>
-                    </a>
-                </li>
+                <li><a href="#"><i class='bx bx-log-out icon'></i><span class="text">Logout</span></a></li>
             </div>
         </div>
     </nav>
@@ -91,18 +56,14 @@
         </div>
 
         <div class="container">
+            <!-- Profile Hero -->
             <div class="card profile-hero">
                 <div class="avatar-wrapper" id="avatarTrigger">
                     <img src="" alt="Profile Preview" id="avatarPreview">
-                    <div class="avatar-placeholder">
-                        <i class='bx bx-user'></i>
-                    </div>
-                    <div class="avatar-hover">
-                        <i class='bx bx-camera'></i>
-                    </div>
+                    <div class="avatar-placeholder"><i class='bx bx-user'></i></div>
+                    <div class="avatar-hover"><i class='bx bx-camera'></i></div>
                     <input type="file" id="avatarInput" hidden accept="image/*">
                 </div>
-
                 <div class="profile-info">
                     <div class="name-section">
                         <h1>John Doe</h1>
@@ -116,40 +77,55 @@
                 </div>
             </div>
 
+            <!-- TOURNAMENT BULLETIN BOARD -->
+            <div class="bulletin-board">
+                <div class="bulletin-header">
+                    <div class="bulletin-title"><i class='bx bxs-pin'></i> TOURNAMENT BULLETIN</div>
+                    <span class="bulletin-tag">Upcoming Events</span>
+                </div>
+                <div class="bulletin-body">
+                    <div class="event-card">
+                        <div class="event-date">
+                            <span class="month">OCT</span>
+                            <span class="day">24</span>
+                        </div>
+                        <div class="event-details">
+                            <h4>Southpoint Open 2026</h4>
+                            <p>Men's Singles & Doubles • Prize Pool: $5,000</p>
+                            <span class="slots-left">8 Slots remaining</span>
+                        </div>
+                        <button class="register-btn">Join Tournament</button>
+                    </div>
+                </div>
+            </div>
+
             <div class="dashboard-grid">
+                <!-- LEADERBOARD CARD -->
+                <div class="card">
+                    <h3 class="card-title"><i class='bx bx-medal'></i> Top Ranking Players</h3>
+                    <div id="leaderboardList" class="leaderboard-container">
+                        <!-- JS injected -->
+                    </div>
+                    <a href="#" class="view-all">Full Rankings <i class='bx bx-right-arrow-alt'></i></a>
+                </div>
+
                 <!-- Physical Stats -->
                 <div class="card">
                     <h3 class="card-title"><i class='bx bx-run'></i> Physical Attributes</h3>
-                    <div id="statsList" class="stats-container">
-                        <!-- JS injected -->
-                    </div>
+                    <div id="statsList" class="stats-container"></div>
                 </div>
 
                 <!-- Level Requirements -->
                 <div class="card">
                     <h3 class="card-title"><i class='bx bx-trending-up'></i> Level 4 Requirements</h3>
                     <div class="req-list">
-                        <div class="req-item done">
-                            <i class='bx bxs-check-circle'></i>
-                            <span>Matches: 148 / 100</span>
-                        </div>
-                        <div class="req-item done">
-                            <i class='bx bxs-check-circle'></i>
-                            <span>Win Rate: 76% / 60%</span>
-                        </div>
-                        <div class="req-item alert">
-                            <i class='bx bxs-info-circle'></i>
-                            <span>Avg Stats: 77% / 80%</span>
-                        </div>
-                        <div class="req-item wait">
-                            <i class='bx bxs-lock'></i>
-                            <span>Coach Approval: Pending</span>
-                        </div>
+                        <div class="req-item done"><i class='bx bxs-check-circle'></i><span>Matches: 148 / 100</span></div>
+                        <div class="req-item done"><i class='bx bxs-check-circle'></i><span>Win Rate: 76% / 60%</span></div>
+                        <div class="req-item alert"><i class='bx bxs-info-circle'></i><span>Avg Stats: 77% / 80%</span></div>
+                        <div class="req-item wait"><i class='bx bxs-lock'></i><span>Coach Approval: Pending</span></div>
                     </div>
                     <div class="progress-section">
-                        <div class="bar-bg">
-                            <div class="bar-fill" style="width: 75%;"></div>
-                        </div>
+                        <div class="bar-bg"><div class="bar-fill" style="width: 75%;"></div></div>
                         <small>75% to Level 4</small>
                     </div>
                 </div>
@@ -157,17 +133,13 @@
                 <!-- Coach Recommendations -->
                 <div class="card">
                     <h3 class="card-title"><i class='bx bx-user-voice'></i> Recommended Coaches</h3>
-                    <div id="coachList" class="coach-container">
-                        <!-- JS injected based on lowest stats -->
-                    </div>
+                    <div id="coachList" class="coach-container"></div>
                 </div>
 
                 <!-- AI Insights -->
                 <div class="card">
                     <h3 class="card-title"><i class='bx bxs-bot'></i> AI Training Insights</h3>
-                    <div id="aiContent">
-                        <!-- JS injected -->
-                    </div>
+                    <div id="aiContent"></div>
                 </div>
             </div>
         </div>
@@ -180,5 +152,4 @@
     <script src="Main2.js"></script>
     <script src="Player.js"></script>
 </body>
-
 </html>

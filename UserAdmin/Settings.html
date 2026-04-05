@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="Main.css">
     <link rel="stylesheet" href="Settings.css">
 
-    <title>Admin Panel</title>
+    <title>Admin Panel | Settings</title>
 </head>
 
 <body>
@@ -176,16 +176,20 @@
                                                 <div class="user-info">
                                                     <div class="user-avatar">AR</div>
                                                     <div>
-                                                        <div style="font-weight: 600;">Admin_Root</div>
-                                                        <div style="font-size: 0.8rem; color: #64748b;">
-                                                            root@southpoint.com</div>
+                                                        <div class="user-name-text" style="font-weight: 600;">Admin_Root</div>
+                                                        <div class="user-email-text" style="font-size: 0.8rem; color: #64748b;">root@southpoint.com</div>
                                                     </div>
                                                 </div>
                                             </td>
                                             <td><span class="role-badge admin">Admin</span></td>
                                             <td><span style="color: #10b981;">● Active</span></td>
-                                            <td style="text-align: right;"><i class='bx bx-dots-vertical-rounded'
-                                                    style="cursor: pointer;"></i></td>
+                                            <td style="text-align: right;">
+                                                <!-- UPDATED ACTION BUTTONS -->
+                                                <div class="action-btns">
+                                                    <button class="btn-action edit-user" title="Edit Account"><i class='bx bx-edit-alt'></i></button>
+                                                    <button class="btn-action delete-user" title="Delete Account"><i class='bx bx-trash'></i></button>
+                                                </div>
+                                            </td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -206,7 +210,6 @@
                                 <button class="logs-refresh-btn"><i class='bx bx-refresh'></i> Refresh</button>
                             </div>
                             <div class="logs-list" id="logsList">
-                                <!-- Modern Log Item -->
                                 <div class="log-item critical">
                                     <div class="log-icon"><i class='bx bx-error-alt'></i></div>
                                     <div class="log-details">
@@ -236,14 +239,14 @@
     <!-- Create Account Modal -->
     <div id="userModal" class="modal">
         <div class="modal-content">
-            <h2>Create New Account</h2>
+            <!-- ID added to title for JS manipulation -->
+            <h2 id="modalTitle">Create New Account</h2>
             <div class="modal-body">
                 <div style="margin-bottom: 15px;">
                     <label style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
                     <input type="text" id="newUserName" placeholder="Enter full name"
                         style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
                 </div>
-                <!-- EMAIL FIELD ADDED HERE -->
                 <div style="margin-bottom: 15px;">
                     <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email Address</label>
                     <input type="email" id="newUserEmail" placeholder="example@southpoint.com"
@@ -259,7 +262,8 @@
                 </div>
             </div>
             <div class="modal-footer" style="display: flex; gap: 10px; margin-top: 20px;">
-                <button class="settings-btn-primary" id="saveUserBtn" style="flex: 1;">Create</button>
+                <!-- ID for save button logic -->
+                <button class="settings-btn-primary" id="saveUserBtn" style="flex: 1;">Save Account</button>
                 <button id="closeUserModal"
                     style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-weight: 600;">Cancel</button>
             </div>

@@ -210,6 +210,134 @@ h4,
     font-weight: 600;
 }
 
+/* --- TOURNAMENT BULLETIN BOARD --- */
+.bulletin-board {
+    width: 100%;
+    background: #fffbef; /* Paper-like yellow */
+    border: 2px dashed #e2b13c;
+    border-radius: var(--radius-lg);
+    padding: 25px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.bulletin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.bulletin-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.bulletin-title i {
+    color: #ef4444;
+    font-size: 20px;
+}
+
+.event-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid #fde68a;
+}
+
+.event-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--primary);
+    color: white;
+    padding: 8px;
+    border-radius: 10px;
+    min-width: 65px;
+}
+
+.event-date .month { font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.event-date .day { font-size: 24px; font-weight: 800; }
+
+.event-details { flex: 1; }
+.event-details h4 { font-size: 18px; color: var(--text-dark); margin-bottom: 3px; }
+.event-details p { font-size: 14px; color: var(--text-light); }
+
+.register-btn {
+    background: var(--text-dark);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.register-btn:hover { background: var(--primary); }
+
+/* --- LEADERBOARD --- */
+.leaderboard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rank-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: var(--radius-md);
+}
+
+.rank-item.is-me {
+    background: var(--primary-pale);
+    border: 1px solid var(--primary-light);
+}
+
+.rank-num {
+    width: 25px;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--text-light);
+}
+
+.rank-item:nth-child(1) .rank-num { color: #fbbf24; } /* Gold */
+.rank-item:nth-child(2) .rank-num { color: #94a3b8; } /* Silver */
+.rank-item:nth-child(3) .rank-num { color: #b45309; } /* Bronze */
+
+.rank-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.rank-info { flex: 1; }
+.rank-info h4 { font-size: 14px; color: var(--text-dark); }
+.rank-pts { font-weight: 700; color: var(--primary); font-size: 14px; }
+
+.view-all {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 14px;
+}
+
 .dashboard-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
@@ -381,4 +509,11 @@ h4,
     .profile-header-tab h1 {
         font-size: 28px;
     }
+
+    .event-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .register-btn { width: 100%; }
 }
